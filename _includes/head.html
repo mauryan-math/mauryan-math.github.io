@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+<!-- Set theme before paint to avoid a flash -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<!-- MathJax 3: $$...$$ (kramdown) and \(...\) / \[...\] all work. -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      packages: { '[+]': ['amscd', 'ams'] },
+      tags: 'ams',
+      macros: {
+        // Number systems
+        N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}',
+        R: '\\mathbb{R}', C: '\\mathbb{C}', F: '\\mathbb{F}',
+        A: '\\mathbb{A}', P: '\\mathbb{P}',
+        // Categories / algebra / geometry
+        cat: ['\\mathcal{#1}', 1],
+        Hom: '\\operatorname{Hom}', Ext: '\\operatorname{Ext}', Tor: '\\operatorname{Tor}',
+        Spec: '\\operatorname{Spec}', Proj: '\\operatorname{Proj}',
+        colim: '\\operatorname*{colim}', holim: '\\operatorname*{holim}',
+        hocolim: '\\operatorname*{hocolim}',
+        id: '\\operatorname{id}', im: '\\operatorname{im}', coker: '\\operatorname{coker}',
+        Aut: '\\operatorname{Aut}', End: '\\operatorname{End}', GL: '\\operatorname{GL}',
+        Ob: '\\operatorname{Ob}',
+        // Topology
+        pt: '\\mathrm{pt}', Sph: ['\\mathbb{S}^{#1}', 1],
+        // Arrows
+        xto: ['\\xrightarrow{#1}', 1], iso: '\\cong', simeq: '\\simeq'
+      }
+    },
+    loader: { load: ['[tex]/amscd', '[tex]/ams'] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

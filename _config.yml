@@ -1,0 +1,44 @@
+# ---- Site settings ---------------------------------------------------------
+# Repo must be named mauryan.github.io, leave `url` and `baseurl` as
+# below (with your real username). For a project repo, set baseurl: "/repo-name".
+title: Naveen Maurya
+description: Mathematics, algebraic topology, algebraic geometry, and a mathematical blog.
+url: "https://mauryan-math.github.io"
+baseurl:
+
+author:
+  name: Naveen Maurya
+  email: naveenmaurya [at] iisc [dot] ac [dot] in        # TODO: replace (or delete to hide)
+  github: NaveenMaurya749
+  affiliation: Department of Mathematics, Indian Institute of Science (IISc), Bangalore
+
+# ---- Build -----------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax        # $$...$$ becomes \(...\) or \[...\], rendered by MathJax
+  syntax_highlighter: rouge
+permalink: /blog/:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+
+# Navigation shown in the header (order matters)
+nav:
+  - { title: Research, url: /research/ }
+  - { title: Writing,  url: /writing/ }
+  - { title: Notebook, url: /blog/ }
+  - { title: CV,       url: /cv/ }
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

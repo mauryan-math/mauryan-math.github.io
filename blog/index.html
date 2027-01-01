@@ -1,0 +1,20 @@
+---
+layout: page
+title: Notebook
+eyebrow: Blog
+subtitle: Mathematical essays and notes to self.
+permalink: /blog/
+---
+<ul class="posts">
+{% for post in site.posts %}
+<li><a class="row" href="{{ post.url | relative_url }}">
+<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+<span><span class="t">{{ post.title }}</span>
+{% if post.summary %}<div class="s">{{ post.summary }}</div>{% endif %}
+{% if post.tags.size > 0 %}<span class="tags" style="margin-top:.5rem">{% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}
+</span></a></li>
+{% else %}
+<li class="empty">No posts yet.</li>
+{% endfor %}
+</ul>
+<p style="margin-top:1.5rem"><a class="more" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS →</a></p>

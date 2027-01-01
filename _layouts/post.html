@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<div class="container narrow">
+  <article>
+    <header class="page-head">
+      <span class="eyebrow">{{ page.date | date: "%-d %B %Y" }}</span>
+      <h1>{{ page.title }}</h1>
+      {% if page.summary %}<p class="sub">{{ page.summary }}</p>{% endif %}
+      <div class="meta">
+        {% if page.tags and page.tags.size > 0 %}<span class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>{% endif %}
+        <span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
+      </div>
+    </header>
+    <div class="page-body prose">
+      {{ content }}
+    </div>
+    <nav class="post-nav" aria-label="Posts">
+      {% if page.previous.url %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>← Older</small>{{ page.previous.title }}</a>{% endif %}
+      {% if page.next.url %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Newer →</small>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </article>
+</div>
